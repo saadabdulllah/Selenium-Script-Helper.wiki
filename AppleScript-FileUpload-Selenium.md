@@ -1,21 +1,25 @@
-tell application "System Events" 
+[REF](https://www.youtube.com/watch?v=aCdSUTzUA9c)
 
-delay 2 
 
-keystroke "G" using {command down, shift down} 
+> tell application "System Events" 
 
-delay 2 
+> delay 2 
 
-keystroke "/Users/filepath/filename.extension" 
 
-delay 2 
+> keystroke "G" using {command down, shift down} 
 
-keystroke return 
+> delay 2 
 
-delay 2 
+> keystroke "/Users/filepath/filename.extension" 
 
-keystroke return 
+> delay 2 
 
-end tell 
+> keystroke return 
 
-save it as .applescript or .scpt file.﻿
+> delay 2 
+
+> keystroke return 
+
+> end tell 
+
+> save it as .applescript or .scpt file.﻿
