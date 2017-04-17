@@ -1,103 +1,105 @@
-package com.framework.utils;
+    package com.framework.utils;
 
-//Import all POI packages
-import org.apache.poi.hssf.usermodel.HSSFCell;
-import org.apache.poi.hssf.usermodel.HSSFDateUtil;
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.RichTextString;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+    //Import all POI packages
+    import org.apache.poi.hssf.usermodel.HSSFCell;
+    import org.apache.poi.hssf.usermodel.HSSFDateUtil;
+    import org.apache.poi.ss.usermodel.Cell;
+    import org.apache.poi.ss.usermodel.RichTextString;
+    import org.apache.poi.xssf.usermodel.XSSFSheet;
+    import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.text.SimpleDateFormat;
-import java.util.Arrays;
-/**
- * POI Excel Reader
- */
-public class ExcelReader {
-    private XSSFWorkbook wb  = null;
-    private SimpleDateFormat simpleDateFormat;
-    public ExcelReader(String fileName) throws Exception{
-        File file = new File(fileName);
-        if(!file.exists()){
-            throw new Exception("file with name " + fileName + " does not exist");
+    import java.io.File;
+    import java.io.FileInputStream;
+    import java.text.SimpleDateFormat;
+    import java.util.Arrays;
+
+    /**
+     * POI Excel Reader
+     */
+
+    public class ExcelReader {
+        private XSSFWorkbook wb  = null;
+        private SimpleDateFormat simpleDateFormat;
+        public ExcelReader(String fileName) throws Exception{
+            File file = new File(fileName);
+            if(!file.exists()){
+                throw new Exception("file with name " + fileName + " does not exist");
+            }
+            else
+            {
+                FileInputStream fileStreem = new FileInputStream(file);
+                wb  = new XSSFWorkbook(fileStreem);
+            }
         }
-        else
-        {
-            FileInputStream fileStreem = new FileInputStream(file);
-            wb  = new XSSFWorkbook(fileStreem);
+        public String[] getExcelRowData(String sheetName, int row) {
+            String[] data = null;
+            if (wb != null) {
+                int sheetIndex = wb.getSheetIndex(sheetName);
+                data = getExcelRowData(sheetIndex,row);
+            }
+            return data;
         }
-    }
-    public String[] getExcelRowData(String sheetName, int row) {
-        String[] data = null;
-        if (wb != null) {
-            int sheetIndex = wb.getSheetIndex(sheetName);
-            data = getExcelRowData(sheetIndex,row);
-        }
-        return data;
-    }
-    public String[] getExcelRowData(int sheetNumbere, int row) {
-        String[] data = null;
-        if (wb != null) {
-            XSSFSheet sheet = wb.getSheetAt(sheetNumbere);
-            if (sheet != null) {
-                int cols = sheet.getRow(row).getPhysicalNumberOfCells();
-                data = new String[cols];
-                for (int i = 0; i < cols; i++) {
-                    Cell cell = sheet.getRow(row).getCell(i);
-                    String cellData = getData(cell).toString();
-                    data[i] = cellData;
+        public String[] getExcelRowData(int sheetNumbere, int row) {
+            String[] data = null;
+            if (wb != null) {
+                XSSFSheet sheet = wb.getSheetAt(sheetNumbere);
+                if (sheet != null) {
+                    int cols = sheet.getRow(row).getPhysicalNumberOfCells();
+                    data = new String[cols];
+                    for (int i = 0; i < cols; i++) {
+                        Cell cell = sheet.getRow(row).getCell(i);
+                        String cellData = getData(cell).toString();
+                        data[i] = cellData;
+                    }
                 }
             }
+            return data;
         }
-        return data;
-    }
-    public String[] getExcelColData(String sheetName, int col) {
-        String[] data = null;
-        if (wb != null) {
-            int sheetIndex = wb.getSheetIndex(sheetName);
-            data = getExcelColData(sheetIndex,col);
+        public String[] getExcelColData(String sheetName, int col) {
+            String[] data = null;
+            if (wb != null) {
+                int sheetIndex = wb.getSheetIndex(sheetName);
+                data = getExcelColData(sheetIndex,col);
+            }
+            return data;
         }
-        return data;
-    }
-    public String[] getExcelColData(int sheetNumber, int col) {
-        String[] data = null;
-        if (wb != null) {
-            XSSFSheet sheet = wb.getSheetAt(sheetNumber);
-            if (sheet != null) {
-                int rows = sheet.getLastRowNum() + 1;
-                data = new String[rows];
-                for (int i = 0; i < rows; i++) {
-                    Cell cell = sheet.getRow(i).getCell(col);
-                    String cellData = getData(cell).toString();
-                    data[i] = cellData;
+        public String[] getExcelColData(int sheetNumber, int col) {
+            String[] data = null;
+            if (wb != null) {
+                XSSFSheet sheet = wb.getSheetAt(sheetNumber);
+                if (sheet != null) {
+                    int rows = sheet.getLastRowNum() + 1;
+                    data = new String[rows];
+                    for (int i = 0; i < rows; i++) {
+                        Cell cell = sheet.getRow(i).getCell(col);
+                        String cellData = getData(cell).toString();
+                        data[i] = cellData;
+                    }
                 }
             }
+            return data;
         }
-        return data;
-    }
-    public String getExcelCellData(String sheetName, int row, int col) {
-        String data = null;
-        if (wb != null) {
-            int sheetIndex = wb.getSheetIndex(sheetName);
-            data = getExcelCellData(sheetIndex,row,col);
-        }
-        return data;
-    }
-    public String getExcelCellData(int sheetNumber, int row, int col) {
-        String data = null;
-        if (wb != null) {
-            XSSFSheet sheet = wb.getSheetAt(sheetNumber);
-            if (sheet != null) {
-                Cell cell = sheet.getRow(row).getCell(col);
-                String cellData = getData(cell).toString();
-                data = cellData;
+        public String getExcelCellData(String sheetName, int row, int col) {
+            String data = null;
+            if (wb != null) {
+                int sheetIndex = wb.getSheetIndex(sheetName);
+                data = getExcelCellData(sheetIndex,row,col);
             }
+            return data;
         }
-        return data;
-    }
-    public String[][] getExcelSheetData(String sheetName) {
+        public String getExcelCellData(int sheetNumber, int row, int col) {
+            String data = null;
+            if (wb != null) {
+                XSSFSheet sheet = wb.getSheetAt(sheetNumber);
+                if (sheet != null) {
+                   Cell cell = sheet.getRow(row).getCell(col);
+                   String cellData = getData(cell).toString();
+                   data = cellData;
+                }
+            }
+            return data;
+        }
+        public String[][] getExcelSheetData(String sheetName) {
         String[][] data = null;
         if (wb != null) {
             int sheetIndex = wb.getSheetIndex(sheetName);
