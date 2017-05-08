@@ -12,18 +12,18 @@ You need to export JAVA_HOME in the ~/.bashrc file so that every time a shell is
 
 On OS X, the Java Development Kits and Runtime Environments are stored under /Library/Java/JavaVirtualMachines/ for quite a while now. Have a look there. This is how it looks at my machine:
 
-/Library/Java/JavaVirtualMachines/
-├── jdk1.7.0_45.jdk
-├── jdk1.8.0_20.jdk
-├── jdk1.8.0_25.jdk
-└── jdk1.8.0_51.jdk
-The subfolders look similar to this
+    /Library/Java/JavaVirtualMachines/
+    ├── jdk1.7.0_45.jdk
+    ├── jdk1.8.0_20.jdk
+    ├── jdk1.8.0_25.jdk
+    └── jdk1.8.0_51.jdk
+    The subfolders look similar to this
 
-jdk1.7.0_45.jdk/
-└── Contents
-    ├── Home
-    ├── Info.plist
-    └── MacOS
+    jdk1.7.0_45.jdk/
+    └── Contents
+        ├── Home
+        ├── Info.plist
+        └── MacOS
 And there we got it. So if you wanted to point to the JDK 1.7.0_45, you'd put the following statement into your .bashrc
 
     export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.7.0_45.jdk/Contents/Home"
