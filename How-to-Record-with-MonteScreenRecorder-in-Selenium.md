@@ -1,4 +1,4 @@
-   public class VideoRecordingWithMonte {
+    public class VideoRecordingWithMonte {
     
     private static ScreenRecorder screenRecorder;
 
