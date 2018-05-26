@@ -1,4 +1,16 @@
-    public class VideoRecordingWithMonte {
+import java.io.IOException;
+import java.util.concurrent.TimeUnit;
+import java.awt.*;
+import io.github.bonigarcia.wdm.ChromeDriverManager;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.WebDriver;
+import org.monte.media.math.Rational;
+import org.monte.media.Format;
+import org.monte.screenrecorder.ScreenRecorder;
+import static org.monte.media.AudioFormatKeys.*;
+import static org.monte.media.VideoFormatKeys.*;
+    
+public class VideoRecordingWithMonte {
     
     private static ScreenRecorder screenRecorder;
 
