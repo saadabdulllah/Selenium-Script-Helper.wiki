@@ -1,4 +1,5 @@
-public class VideoRecordingWithMonte {
+   public class VideoRecordingWithMonte {
+    
     private static ScreenRecorder screenRecorder;
 
     public static void main(String[] args) throws IOException, AWTException {
